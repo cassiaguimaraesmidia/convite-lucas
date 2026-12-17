@@ -1023,10 +1023,142 @@
       }
     }
 
+
+    /* Abertura de assinatura: mesma linguagem do projeto de referência */
+    #brandIntro {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 43%, #1767A0 0%, #103A68 48%, #061B35 100%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+
+    #brandIntro::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .2;
+      background-image: radial-gradient(#D9F2FF 1px, transparent 1px);
+      background-size: 14px 14px;
+      mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .brand-signature {
+      position: relative;
+      z-index: 1;
+      width: 88%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      animation: brandIntroIn .9s ease both;
+    }
+
+    .brand-credit {
+      color: #FFFFFF;
+      font-family: 'Silkscreen', 'Press Start 2P', monospace;
+      font-size: clamp(10px, 3vw, 15px);
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.6;
+      text-shadow: 0 2px 12px rgba(0,0,0,.48);
+    }
+
+    .brand-signature img {
+      display: block;
+      width: min(100%, 390px);
+      max-height: 34vh;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 22px rgba(0,0,0,.42));
+    }
+
+    #brandIntro.brand-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes brandIntroIn {
+      from { opacity: 0; transform: translateY(15px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Instrução visível na primeira tela; não intercepta o toque na bola. */
+    #tapBallPrompt {
+      position: absolute;
+      z-index: 12;
+      left: 50%;
+      top: 69%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 90%;
+      padding: 10px 12px;
+      border: 3px solid #0C1B3A;
+      background: linear-gradient(180deg, #FFF06A 0%, #FFD426 100%);
+      color: #102B55;
+      box-shadow: inset 0 2px 0 #FFF9C8, 0 4px 0 #0C1B3A, 0 0 16px rgba(255,255,255,.35);
+      font-family: 'Press Start 2P', 'Silkscreen', monospace;
+      font-size: clamp(7px, 2.5vw, 10px);
+      line-height: 1.45;
+      letter-spacing: .02em;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: tapBallPulse 1.05s steps(2, end) infinite;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    #tapBallPrompt::before {
+      content: '▼';
+      display: block;
+      margin: 0 auto 4px;
+      color: #E66B16;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    #tapBallPrompt.prompt-hidden {
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      animation: none;
+    }
+
+    @keyframes tapBallPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.12); }
+    }
+
+    @media (max-height: 650px) {
+      .brand-signature { gap: 10px; }
+      .brand-signature img { max-height: 30vh; }
+      #tapBallPrompt { top: 70%; padding: 8px 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand-signature, #tapBallPrompt { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
   <div id="stage-frame">
+    <!-- ASSINATURA DA CRIADORA: abertura no mesmo padrão do convite de referência -->
+    <section id="brandIntro" aria-label="Feito com carinho por Cassia Guimaraes">
+      <div class="brand-signature">
+        <span class="brand-credit">FEITO COM CARINHO POR</span>
+        <img src="assets/logo-cassia-branca.png" alt="Cassia Guimaraes — Social Media | Storymaker">
+      </div>
+    </section>
     <!-- =====================================================================
          CAMADA 1 (FUNDO): SEGUNDA TELA DO CONVITE EM PIXEL ART 16-BIT
          ===================================================================== -->
@@ -1473,6 +1605,7 @@
          CAMADA 2 (TOPO): CANVAS DA ANIMAÇÃO INTERATIVA 16-BIT (5 CENAS)
          ===================================================================== -->
     <canvas id="gameCanvas" width="180" height="320"></canvas>
+    <div id="tapBallPrompt" aria-hidden="true">CLIQUE NA BOLA</div>
   </div>
   <audio id="backgroundMusic" src="assets/musica-piscina.mp3" preload="auto" loop playsinline aria-label="Trilha sonora do convite"></audio>
 
@@ -3315,6 +3448,8 @@
       // =========================================================================
       function startSequence() {
         if (state !== 'IDLE') return;
+        const tapPrompt = document.getElementById('tapBallPrompt');
+        if (tapPrompt) tapPrompt.classList.add('prompt-hidden');
         initAudio();
         primeBackgroundMusicFromTap();
         state = 'SCENE1_JUMP';
@@ -3690,6 +3825,15 @@
       window.onload = function () {
         setupSecondScreenUI();
         requestAnimationFrame(loop);
+
+        // Assinatura inicial com a logo, conforme o projeto de referência.
+        const brandIntro = document.getElementById('brandIntro');
+        if (brandIntro) {
+          window.setTimeout(() => {
+            brandIntro.classList.add('brand-leaving');
+            window.setTimeout(() => brandIntro.remove(), 650);
+          }, 2200);
+        }
       };
     })();
   </script>

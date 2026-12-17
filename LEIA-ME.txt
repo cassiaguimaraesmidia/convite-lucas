@@ -1,22 +1,15 @@
-CONVITE DO LUCAS — PUBLICAÇÃO NO GITHUB PAGES
+CONVITE DO LUCAS — PACOTE PARA GITHUB PAGES
 
-Estrutura:
-- index.html
-- assets/musica-piscina.mp3
+Conteudo:
+- index.html: convite interativo completo, animação da bola, segunda tela, mini game, confirmação de presença e informações.
+- assets/musica-piscina.mp3: trilha sonora do convite.
+- assets/logo-cassia-branca.png: assinatura visual “Feito com carinho por Cassia Guimaraes”.
 
-Para publicar:
-1. Extraia este ZIP.
-2. Envie index.html e a pasta assets/ para a raiz do repositório convite-lucas.
-3. Faça Commit changes.
-4. Em Settings > Pages, selecione Deploy from a branch, branch main e pasta /(root).
+Publicacao:
+1. Extraia o ZIP.
+2. Envie index.html para a raiz do repositorio convite-lucas.
+3. Envie a pasta assets inteira, preservando os nomes dos arquivos.
+4. Faça Commit changes.
+5. Mantenha GitHub Pages configurado para branch main e pasta /(root).
 
-O convite usa o arquivo assets/musica-piscina.mp3. Mantenha a pasta assets ao lado de index.html.
-O endereço do site será:
-https://cassiaguimaraesmidia.github.io/convite-lucas/
-
-Dados do evento:
-09/01/2027, às 10h
-R. Padre Albino Bareta, 63
-Para Uber: R. Padre Albino Bareta, 13
-
-A confirmação de presença abre o WhatsApp 11 98632-1278 com mensagens prontas.
+A primeira abertura exibe a assinatura da criadora por aproximadamente 2,2 segundos. Em seguida, aparece a piscina com a instrução CLIQUE NA BOLA.
