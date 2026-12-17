@@ -1,0 +1,24 @@
+CONVITE DO LUCAS — ARQUIVOS PARA GITHUB PAGES
+
+ESTE PACOTE JÁ ESTÁ PRONTO PARA PUBLICAÇÃO.
+
+Conteúdo:
+- index.html: convite completo, incluindo animação inicial, segunda tela, contador, popup de endereço, mini game e trilha sonora.
+
+A música MP3 está incorporada dentro do próprio index.html (data URI). Portanto, não é necessário enviar uma pasta assets nem um arquivo MP3 separado.
+As fontes Press Start 2P e Silkscreen são carregadas do Google Fonts quando há conexão com a internet; o convite possui fontes monoespaçadas alternativas caso elas não carreguem.
+
+COMO PUBLICAR:
+1. Extraia este ZIP.
+2. No repositório GitHub cassiaguimaraesmidia/convite-lucas, envie o arquivo index.html para a raiz (não dentro de outra pasta).
+3. Faça Commit changes.
+4. Em Settings > Pages, selecione Deploy from a branch, branch main e pasta /(root), depois Save.
+5. Aguarde o GitHub Pages concluir a publicação.
+
+Endereço esperado:
+https://cassiaguimaraesmidia.github.io/convite-lucas/
+
+IMPORTANTE:
+- Não renomeie index.html.
+- Não é necessário enviar este README para o GitHub; ele está no ZIP apenas como instrução.
+- O link do Google Maps e a instrução especial para Uber estão configurados no convite.
