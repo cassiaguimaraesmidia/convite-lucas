@@ -1,24 +1,22 @@
-CONVITE DO LUCAS — ARQUIVOS PARA GITHUB PAGES
+CONVITE DO LUCAS — PUBLICAÇÃO NO GITHUB PAGES
 
-ESTE PACOTE JÁ ESTÁ PRONTO PARA PUBLICAÇÃO.
+Estrutura:
+- index.html
+- assets/musica-piscina.mp3
 
-Conteúdo:
-- index.html: convite completo, incluindo animação inicial, segunda tela, contador, popup de endereço, mini game e trilha sonora.
-
-A música MP3 está incorporada dentro do próprio index.html (data URI). Portanto, não é necessário enviar uma pasta assets nem um arquivo MP3 separado.
-As fontes Press Start 2P e Silkscreen são carregadas do Google Fonts quando há conexão com a internet; o convite possui fontes monoespaçadas alternativas caso elas não carreguem.
-
-COMO PUBLICAR:
+Para publicar:
 1. Extraia este ZIP.
-2. No repositório GitHub cassiaguimaraesmidia/convite-lucas, envie o arquivo index.html para a raiz (não dentro de outra pasta).
+2. Envie index.html e a pasta assets/ para a raiz do repositório convite-lucas.
 3. Faça Commit changes.
-4. Em Settings > Pages, selecione Deploy from a branch, branch main e pasta /(root), depois Save.
-5. Aguarde o GitHub Pages concluir a publicação.
+4. Em Settings > Pages, selecione Deploy from a branch, branch main e pasta /(root).
 
-Endereço esperado:
+O convite usa o arquivo assets/musica-piscina.mp3. Mantenha a pasta assets ao lado de index.html.
+O endereço do site será:
 https://cassiaguimaraesmidia.github.io/convite-lucas/
 
-IMPORTANTE:
-- Não renomeie index.html.
-- Não é necessário enviar este README para o GitHub; ele está no ZIP apenas como instrução.
-- O link do Google Maps e a instrução especial para Uber estão configurados no convite.
+Dados do evento:
+09/01/2027, às 10h
+R. Padre Albino Bareta, 63
+Para Uber: R. Padre Albino Bareta, 13
+
+A confirmação de presença abre o WhatsApp 11 98632-1278 com mensagens prontas.
