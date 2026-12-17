@@ -909,6 +909,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
     }
 
     .info-callout {
@@ -951,14 +952,15 @@
 
     .gift-card {
       min-width: 0;
+      min-height: 132px;
       background: #FFFFFF;
       border: 3px solid #0C1B3A;
       box-shadow: 0 3px 0 #8CD3FF;
-      padding: 10px 6px;
+      padding: 7px 6px 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 6px;
       color: #12264A;
       text-align: center;
@@ -966,9 +968,22 @@
       line-height: 1.35;
     }
 
-    .gift-icon {
-      font-size: 23px;
-      line-height: 1;
+    .gift-image {
+      display: block;
+      width: 100%;
+      height: clamp(72px, 21vw, 100px);
+      object-fit: contain;
+      object-position: center;
+      background: #FFFFFF;
+      image-rendering: auto;
+      border-bottom: 2px solid #D9EEFF;
+    }
+
+    #infoModal .modal-box {
+      max-height: min(90dvh, 760px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
 
     .rsvp-question {
@@ -1547,10 +1562,22 @@
         </div>
         <div class="gift-heading">SUGESTÕES DE PRESENTE</div>
         <div class="gift-grid">
-          <div class="gift-card"><span class="gift-icon" aria-hidden="true">📚</span><span>Livros infantojuvenis</span></div>
-          <div class="gift-card"><span class="gift-icon" aria-hidden="true">👕</span><span>Roupas tamanho P<br/>(adulto)</span></div>
-          <div class="gift-card"><span class="gift-icon" aria-hidden="true">🧸</span><span>Brinquedos</span></div>
-          <div class="gift-card"><span class="gift-icon" aria-hidden="true">🎮</span><span>Robux</span></div>
+          <div class="gift-card">
+            <img class="gift-image" src="assets/presentes/livro-diario-banana.webp" alt="Livro Diário de um Banana: O Bicho Vai Pegar" loading="lazy" decoding="async">
+            <span>Livros infantojuvenis</span>
+          </div>
+          <div class="gift-card">
+            <img class="gift-image" src="assets/presentes/camiseta-marvel.webp" alt="Camiseta tamanho P adulto" loading="lazy" decoding="async">
+            <span>Roupas tamanho P<br/>(adulto)</span>
+          </div>
+          <div class="gift-card">
+            <img class="gift-image" src="assets/presentes/nerf-mega.webp" alt="Brinquedo lançador Nerf Mega" loading="lazy" decoding="async">
+            <span>Brinquedos</span>
+          </div>
+          <div class="gift-card">
+            <img class="gift-image" src="assets/presentes/cartoes-robux.webp" alt="Cartões-presente Roblox Robux" loading="lazy" decoding="async">
+            <span>Robux</span>
+          </div>
         </div>
         <button id="closeInfoBtn" class="modal-btn btn-close" type="button">FECHAR</button>
       </div>
@@ -1607,7 +1634,7 @@
     <canvas id="gameCanvas" width="180" height="320"></canvas>
     <div id="tapBallPrompt" aria-hidden="true">CLIQUE NA BOLA</div>
   </div>
-  <audio id="backgroundMusic" src="assets/musica-piscina.mp3" preload="auto" loop playsinline aria-label="Trilha sonora do convite"></audio>
+  <audio id="backgroundMusic" src="assets/musica-piscina.mp3" preload="auto" loop playsinline webkit-playsinline="true" aria-label="Trilha sonora do convite"></audio>
 
   <script>
     (() => {
@@ -1888,10 +1915,14 @@
         backgroundMusic.loop = true;
         backgroundMusic.preload = 'auto';
         backgroundMusic.playsInline = true;
+        backgroundMusic.setAttribute('playsinline', '');
+        backgroundMusic.setAttribute('webkit-playsinline', 'true');
         backgroundMusic.volume = 0.08;
+        // Pré-carrega a faixa antes do toque, mas só tenta reproduzir após a ação na bola.
         backgroundMusic.load();
         backgroundMusic.addEventListener('playing', () => {
           musicPlaying = true;
+          musicPrimed = true;
           setMusicButtonState(true);
         });
         backgroundMusic.addEventListener('pause', () => {
@@ -1902,6 +1933,7 @@
           musicPlaying = false;
           musicPrimed = false;
           setMusicButtonState(false);
+          console.warn('Não foi possível carregar a trilha sonora:', backgroundMusic.error);
         });
       }
 
@@ -1944,22 +1976,33 @@
       }
 
       function primeBackgroundMusicFromTap() {
-        if (!backgroundMusic || musicPrimed && !backgroundMusic.paused) return;
+        if (!backgroundMusic) return;
 
+        // Reinicia sempre no primeiro toque da bola: o play() acontece de forma
+        // síncrona no mesmo pointerdown que inicia a animação (essencial no Android).
         musicMuted = false;
-        backgroundMusic.loop = true;
-        backgroundMusic.muted = false;
-        try { backgroundMusic.volume = 0.08; } catch (err) {}
+        musicRevealRequested = false;
+        stopMusicFade();
+        try {
+          backgroundMusic.loop = true;
+          backgroundMusic.muted = false;
+          backgroundMusic.volume = 0.08;
+          backgroundMusic.playsInline = true;
+          backgroundMusic.setAttribute('playsinline', '');
+          backgroundMusic.setAttribute('webkit-playsinline', 'true');
+          // Evita que uma tentativa anterior interrompida deixe o áudio no fim.
+          if (backgroundMusic.ended) backgroundMusic.currentTime = 0;
+        } catch (err) {}
 
-        // IMPORTANTE: play() é chamado diretamente dentro do toque na bola,
-        // sem aguardar promises, timers ou inicialização do Web Audio.
         let playPromise;
         try {
+          // NÃO colocar await, setTimeout ou inicialização assíncrona antes desta chamada.
           playPromise = backgroundMusic.play();
         } catch (err) {
           musicPrimed = false;
           musicPlaying = false;
           setMusicButtonState(false);
+          console.warn('O navegador bloqueou a reprodução inicial:', err);
           return;
         }
 
@@ -1968,11 +2011,14 @@
             musicPrimed = true;
             musicPlaying = true;
             setMusicButtonState(true);
-            if (musicRevealRequested && !musicMuted) fadeMusicTo(0.46, 6000);
-          }).catch(() => {
+            if (musicRevealRequested && !musicMuted) fadeMusicTo(0.42, 6000);
+          }).catch((err) => {
             musicPrimed = false;
             musicPlaying = false;
             setMusicButtonState(false);
+            // A mensagem fica disponível no console para diagnóstico caso o aparelho
+            // ou navegador tenha bloqueado o áudio apesar do toque do usuário.
+            console.warn('A reprodução iniciada pelo toque na bola foi recusada:', err);
           });
         } else {
           musicPrimed = true;
@@ -1985,16 +2031,15 @@
         if (!backgroundMusic || musicMuted) return;
         musicRevealRequested = true;
 
-        // A autorização de reprodução vem do toque inicial na bola.
-        // Se o navegador negou esse primeiro play, o botão de música oferece
-        // uma segunda tentativa explícita, também dentro de um gesto do usuário.
+        // O toque na bola é o único gatilho automático. Aqui apenas aumentamos
+        // o volume da faixa que já está tocando desde o início da animação.
         if (backgroundMusic.paused) {
           setMusicButtonState(false);
           return;
         }
 
         musicPlaying = true;
-        fadeMusicTo(0.46, 6000);
+        fadeMusicTo(0.42, 6000);
         setMusicButtonState(true);
       }
 
@@ -3446,12 +3491,14 @@
       // =========================================================================
       // INÍCIO DA SEQUÊNCIA AO CLICAR / TOCAR NA BOLA DE PRAIA
       // =========================================================================
-      function startSequence() {
+      function startSequence(musicAlreadyStarted = false) {
         if (state !== 'IDLE') return;
         const tapPrompt = document.getElementById('tapBallPrompt');
         if (tapPrompt) tapPrompt.classList.add('prompt-hidden');
+        // Mantém os efeitos retrô; a trilha principal já foi acionada diretamente
+        // no pointerdown da bola para preservar a permissão de áudio do Android.
         initAudio();
-        primeBackgroundMusicFromTap();
+        if (!musicAlreadyStarted) primeBackgroundMusicFromTap();
         state = 'SCENE1_JUMP';
         sceneTime = 0;
         playedBoing = false;
@@ -3486,12 +3533,13 @@
 
       function handlePointerDown(e) {
         if (state !== 'IDLE') return;
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        const pt = getCanvasPoint(clientX, clientY);
+        const pt = getCanvasPoint(e.clientX, e.clientY);
         if (isPointOnBall(pt.x, pt.y)) {
           e.preventDefault();
-          startSequence();
+          // A chamada ao MP3 ocorre diretamente no gesto confiável do visitante,
+          // antes da lógica da animação e sem depender da cena de revelação.
+          primeBackgroundMusicFromTap();
+          startSequence(true);
         }
       }
 
@@ -3504,9 +3552,8 @@
         canvas.style.cursor = isPointOnBall(pt.x, pt.y) ? 'pointer' : 'default';
       }
 
-      canvas.addEventListener('mousedown', handlePointerDown);
-      canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
-      canvas.addEventListener('mousemove', handlePointerMove);
+      canvas.addEventListener('pointerdown', handlePointerDown, { passive: false });
+      canvas.addEventListener('pointermove', handlePointerMove);
 
       // =========================================================================
       // LOOP PRINCIPAL (60 FPS)

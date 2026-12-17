@@ -1,15 +1,27 @@
-CONVITE DO LUCAS — PACOTE PARA GITHUB PAGES
+CONVITE DIGITAL DO LUCAS — PIXEL ART 16-BIT
 
-Conteudo:
-- index.html: convite interativo completo, animação da bola, segunda tela, mini game, confirmação de presença e informações.
-- assets/musica-piscina.mp3: trilha sonora do convite.
-- assets/logo-cassia-branca.png: assinatura visual “Feito com carinho por Cassia Guimaraes”.
+PUBLICAÇÃO NO GITHUB PAGES
+1. Extraia todo o conteúdo deste ZIP.
+2. Envie index.html e a pasta assets/ para a raiz do repositório convite-lucas.
+3. Substitua os arquivos antigos quando solicitado.
+4. Em Settings > Pages, selecione Deploy from a branch, branch main e pasta /(root).
 
-Publicacao:
-1. Extraia o ZIP.
-2. Envie index.html para a raiz do repositorio convite-lucas.
-3. Envie a pasta assets inteira, preservando os nomes dos arquivos.
-4. Faça Commit changes.
-5. Mantenha GitHub Pages configurado para branch main e pasta /(root).
+ESTRUTURA
+- index.html
+- assets/logo-cassia-branca.png
+- assets/musica-piscina.mp3
+- assets/presentes/livro-diario-banana.webp
+- assets/presentes/camiseta-marvel.webp
+- assets/presentes/nerf-mega.webp
+- assets/presentes/cartoes-robux.webp
 
-A primeira abertura exibe a assinatura da criadora por aproximadamente 2,2 segundos. Em seguida, aparece a piscina com a instrução CLIQUE NA BOLA.
+ÁUDIO
+A música começa quando a pessoa toca na bola, que é o botão de início. O volume começa baixo e aumenta durante a revelação da segunda tela. O botão musical continua disponível como controle manual/fallback caso algum navegador bloqueie a reprodução.
+
+SUGESTÕES DE PRESENTE
+As quatro imagens originais enviadas foram incluídas localmente na pasta assets/presentes, para carregar corretamente no GitHub Pages e em celulares.
+
+DADOS DO EVENTO
+09/01/2027 às 10h
+Endereço: R. Padre Albino Bareta, 63
+Para Uber: R. Padre Albino Bareta, 13
